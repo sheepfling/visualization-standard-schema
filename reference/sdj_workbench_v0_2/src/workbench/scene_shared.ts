@@ -1,3 +1,4 @@
+import type { CesiumSpatialDisplayLoader } from "../types/runtime";
 import type { JsonObject } from "../../../sdj_core_v0_1/src/index.ts";
 import type { WorkbenchElements, WorkbenchState } from "../types/sdj";
 

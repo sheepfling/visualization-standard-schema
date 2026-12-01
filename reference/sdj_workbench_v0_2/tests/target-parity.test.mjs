@@ -10,6 +10,7 @@ const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
 const fixturePath = join(projectDir, "tests/fixtures/parity-bridge.scene.json");
 const runtimeFixturePath = join(projectDir, "tests/fixtures/runtime-families.bridge.scene.json");
 const multiTrackFixturePath = join(projectDir, "tests/fixtures/multi-track.bridge.scene.json");
+const pythonExecutable = process.env.VSS_PARITY_PYTHON ?? "python3";
 const pythonParityHelper = join(projectDir, "tests/python_target_parity.py");
 
 function readJson(relativePath) {
@@ -17,7 +18,7 @@ function readJson(relativePath) {
 }
 
 function loadPythonParity(path = fixturePath, mode = "bridge") {
-  const result = spawnSync("python3", [pythonParityHelper, path, mode], {
+  const result = spawnSync(pythonExecutable, [pythonParityHelper, path, mode], {
     encoding: "utf8",
     cwd: projectDir,
   });

@@ -32,5 +32,15 @@ jobs:
       - name: TypeScript check
         run: npx tsc -p reference/sdj_workbench_v0_2/tsconfig.json
 
+      - name: Set up Python for backend parity
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install the Python parity package
+        run: python -m pip install .
+
       - name: Workbench tests
         run: npm --workspace reference/sdj_workbench_v0_2 test
