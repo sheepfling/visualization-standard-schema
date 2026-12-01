@@ -3,6 +3,21 @@ import type { ParseEditorSceneDeps, SetEditorSceneDeps } from "./scene_shared.ts
 
 export { EXAMPLE_SCENES, EXPOSED_SCENE_MANIFEST, type ExposedSceneManifest, type SceneCatalogEntry, type SceneWorkbenchState } from "./scene_shared.ts";
 
+export {
+  clearRenderedScene,
+  exportAllTargets,
+  exportNormalizedSdj,
+  exportTarget,
+  formatEditorJson,
+  loadDroppedFile,
+  loadFile,
+  loadFileInput,
+  renderEditorScene,
+  saveIonToken,
+  validateEditorScene
+} from "./scene_actions.ts";
+
+
 /**
  * Loads default backend capability metadata used when a scene omits it.
  *
